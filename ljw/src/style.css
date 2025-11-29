@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --app-transition: 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --app-glow: 0 20px 60px rgba(39, 124, 231, 0.15);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(39, 124, 231, 0.12), transparent 60%),
+    radial-gradient(circle at bottom, rgba(50, 222, 212, 0.08), transparent 55%);
+  transition: background-color var(--app-transition), color var(--app-transition);
+}
+
+a {
+  transition: color 200ms ease;
+}
+
+.motion-enabled .animate-page {
+  animation: pageFade var(--app-transition) both;
+}
+
+.motion-enabled .animate-card {
+  animation: floatUp 520ms ease forwards;
+}
+
+.motion-enabled .animate-delay-1 {
+  animation-delay: 120ms;
+}
+.motion-enabled .animate-delay-2 {
+  animation-delay: 240ms;
+}
+
+.motion-reduced .animate-page,
+.motion-reduced .animate-card {
+  animation: none !important;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+    box-shadow: none;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: var(--app-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
